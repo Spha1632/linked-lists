@@ -13,6 +13,10 @@ function LinkedList() {
     tmp.nextNode = newNode
   }
 
-  return {append}
+  function prepend(value) {
+    head = Node(value, head);
+  }
+
+  return {append, prepend}
 }
 
