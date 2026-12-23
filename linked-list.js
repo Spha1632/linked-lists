@@ -43,10 +43,25 @@ function LinkedList() {
     return headNode;
   }
 
+  function tail() {
+    if (headNode === null) {
+      return;
+    }
+
+    let tmp = headNode;
+
+    while (tmp.nextNode !== null) {
+      tmp = tmp.nextNode;
+    }
+
+    return tmp;
+  }
+
   return {
     append,
     prepend,
     size,
     head,
+    tail,
   };
 }
