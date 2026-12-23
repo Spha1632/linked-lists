@@ -57,11 +57,32 @@ function LinkedList() {
     return tmp;
   }
 
+  function at(index) {
+    if (index < 0) {
+      return null;
+    }
+
+    let tmp = headNode;
+    let count = 0;
+
+    while (tmp !== null && count !== index) {
+      tmp = tmp.nextNode;
+      count++;
+    }
+
+    if (tmp === null) {
+      return;
+    }
+
+    return tmp.value;
+  }
+
   return {
     append,
     prepend,
     size,
     head,
     tail,
+    at,
   };
 }
