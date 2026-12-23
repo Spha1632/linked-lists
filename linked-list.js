@@ -139,6 +139,22 @@ function LinkedList() {
     return -1;
   }
 
+  function toString() {
+    if (headNode === null) {
+      return;
+    }
+
+    let tmp = headNode;
+    let string = "";
+
+    while (tmp !== null) {
+      string += `( ${tmp.value} ) -> `;
+      tmp = tmp.nextNode;
+    }
+    string += null;
+    return string;
+  }
+
   return {
     append,
     prepend,
@@ -150,5 +166,6 @@ function LinkedList() {
     pop,
     contains,
     findIndex,
+    toString,
   };
 }
