@@ -1,22 +1,44 @@
 import { Node } from "./node.js";
 
 function LinkedList() {
-  
-  let head = Node();
+  let headNode = null;
 
   function append(value) {
     const newNode = Node(value);
-    let tmp = head;
-    while (tmp.nextNode != null) {
-      tmp = tmp.nextNode
+
+    if (headNode === null) {
+      headNode = newNode;
+      return;
     }
-    tmp.nextNode = newNode
+
+    let tmp = headNode;
+
+    while (tmp.nextNode !== null) {
+      tmp = tmp.nextNode;
+    }
+
+    tmp.nextNode = newNode;
   }
 
   function prepend(value) {
-    head = Node(value, head);
+    headNode = Node(value, headNode);
   }
 
-  return {append, prepend}
-}
+  function size() {
+    let tmp = headNode;
+    let count = 0;
 
+    while (tmp !== null) {
+      count++;
+      tmp = tmp.nextNode;
+    }
+
+    return count;
+  }
+
+  return {
+    append,
+    prepend,
+    size,
+  };
+}
