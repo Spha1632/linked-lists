@@ -121,6 +121,24 @@ function LinkedList() {
     return false;
   }
 
+  function findIndex(value) {
+    if (headNode === null) {
+      return -1;
+    }
+
+    let tmp = headNode;
+    let index = 0;
+
+    while (tmp !== null) {
+      if (tmp.value === value) {
+        return index;
+      }
+      tmp = tmp.nextNode;
+      index++;
+    }
+    return -1;
+  }
+
   return {
     append,
     prepend,
@@ -131,5 +149,6 @@ function LinkedList() {
     shift,
     pop,
     contains,
+    findIndex,
   };
 }
