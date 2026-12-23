@@ -1,6 +1,6 @@
 import { Node } from "./node.js";
 
-function LinkedList() {
+export function LinkedList() {
   let headNode = null;
 
   function append(value) {
