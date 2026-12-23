@@ -109,6 +109,18 @@ function LinkedList() {
     return removedNode;
   }
 
+  function contains(value) {
+    let tmp = headNode;
+
+    while (tmp !== null) {
+      if (tmp.value === value) {
+        return true;
+      }
+      tmp = tmp.nextNode;
+    }
+    return false;
+  }
+
   return {
     append,
     prepend,
@@ -118,5 +130,6 @@ function LinkedList() {
     at,
     shift,
     pop,
+    contains,
   };
 }
