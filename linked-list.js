@@ -155,6 +155,37 @@ function LinkedList() {
     return string;
   }
 
+  function insertAt(index, ...values) {
+    if (index < 0) return;
+
+    if (index === 0) {
+      for (let i = values.length - 1; i >= 0; i--) {
+        const newNode = Node(values[i]);
+        newNode.nextNode = headNode;
+        headNode = newNode;
+      }
+      return;
+    }
+
+    let tmp = headNode;
+    let prev = null;
+    let count = 0;
+
+    while (tmp !== null && count < index) {
+      prev = tmp;
+      tmp = tmp.nextNode;
+      count++;
+    }
+
+    for (const value of values) {
+      const newNode = Node(value);
+      prev.nextNode = newNode;
+      prev = newNode;
+    }
+
+    prev.nextNode = tmp;
+  }
+
   return {
     append,
     prepend,
@@ -167,5 +198,6 @@ function LinkedList() {
     contains,
     findIndex,
     toString,
+    insertAt,
   };
 }
