@@ -36,9 +36,17 @@ function LinkedList() {
     return count;
   }
 
+  function head() {
+    if (headNode === null) {
+      return;
+    }
+    return headNode;
+  }
+
   return {
     append,
     prepend,
     size,
+    head,
   };
 }
