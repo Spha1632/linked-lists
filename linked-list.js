@@ -87,6 +87,28 @@ function LinkedList() {
     return tmp.value;
   }
 
+  function pop() {
+    if (headNode === null) {
+      return;
+    }
+
+    let tmp = headNode;
+    let removedNode;
+
+    if (tmp.nextNode === null) {
+      headNode = null;
+      return;
+    }
+
+    while (tmp.nextNode.nextNode !== null) {
+      tmp = tmp.nextNode;
+    }
+
+    removedNode = tmp.nextNode.value;
+    tmp.nextNode = null;
+    return removedNode;
+  }
+
   return {
     append,
     prepend,
@@ -95,5 +117,6 @@ function LinkedList() {
     tail,
     at,
     shift,
+    pop,
   };
 }
