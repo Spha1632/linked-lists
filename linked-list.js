@@ -77,6 +77,16 @@ function LinkedList() {
     return tmp.value;
   }
 
+  function shift() {
+    if (headNode === null) {
+      return;
+    }
+
+    let tmp = headNode;
+    headNode = headNode.nextNode;
+    return tmp.value;
+  }
+
   return {
     append,
     prepend,
@@ -84,5 +94,6 @@ function LinkedList() {
     head,
     tail,
     at,
+    shift,
   };
 }
